@@ -9,21 +9,34 @@ h1{margin:18px 0 8px;font-size:clamp(32px,6vw,54px)}header p{margin:6px 0;color:
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:18px;position:sticky;top:0;background:#fff8f1ee;backdrop-filter:blur(10px);z-index:2}
 button{border:1px solid #e8cdbd;background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;font-size:15px}
 button.active{background:#5b4038;color:#fff;border-color:#5b4038}
-main{max-width:1180px;margin:auto;padding:10px 18px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+main{max-width:1180px;margin:auto;padding:10px 18px 60px}.category{margin:34px 0 52px;scroll-margin-top:90px}.category-head{display:flex;align-items:baseline;gap:10px;margin:0 0 16px}.category-head h2{margin:0;font-size:28px}.category-head span{color:#92776d}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 figure{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 28px #6b46351a}figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in}
 figcaption{padding:13px 15px;font-weight:650}figcaption span{display:block;color:#92776d;font-size:13px;font-weight:400;margin-top:3px}
-footer{text-align:center;padding:28px;color:#92776d}dialog{border:0;padding:0;background:transparent;max-width:94vw}dialog img{max-width:94vw;max-height:92vh;border-radius:18px}dialog::backdrop{background:#000c}
+footer{text-align:center;padding:28px;color:#92776d}dialog{border:0;padding:0;background:transparent;max-width:96vw;color:#fff}dialog::backdrop{background:#000d}.viewer-box{text-align:center}.viewer-box img{max-width:94vw;max-height:82vh;border-radius:18px}.viewer-bar{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;flex-wrap:wrap}.viewer-bar button,.viewer-bar a{border:1px solid #ffffff66;background:#0008;color:#fff;border-radius:999px;padding:9px 15px;text-decoration:none;font-size:15px;cursor:pointer}.viewer-title{font-weight:700}
 </style></head><body>
 <header><img src="images/hero.jpg" alt="뮤즈 인형을 안은 프로필 이미지"><h1>뮤즈 방 갤러리</h1><p>포근한 인형 뮤즈의 방 이야기 🧸</p><p>우주 · 바다 · 겨울 테마 이미지</p></header>
-<nav id="filters"></nav><main><section class="grid" id="grid"></section></main>
+<nav id="filters"></nav><main id="gallery"></main>
 <footer>새로운 뮤즈 이미지가 생길 때마다 업데이트됩니다.</footer>
-<dialog id="viewer"><img alt="확대 이미지"></dialog>
+<dialog id="viewer"><div class="viewer-box"><img alt="확대 이미지"><div class="viewer-bar"><button id="prev" type="button">← 이전</button><span class="viewer-title" id="viewerTitle"></span><button id="next" type="button">다음 →</button><a id="original" target="_blank" rel="noopener">원본 열기</a><button id="close" type="button">닫기</button></div></div></dialog>
 <script>
 const items=[{"src": "images/cute-1.jpg", "cat": "cute", "label": "귀여운 방", "title": "귀여운 방 1"}, {"src": "images/cute-2.jpg", "cat": "cute", "label": "귀여운 방", "title": "귀여운 방 2"}, {"src": "images/cute-3.jpg", "cat": "cute", "label": "귀여운 방", "title": "귀여운 방 3"}, {"src": "images/cute-4.jpg", "cat": "cute", "label": "귀여운 방", "title": "귀여운 방 4"}, {"src": "images/realistic-1.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 1"}, {"src": "images/realistic-2.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 2"}, {"src": "images/realistic-3.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 3"}, {"src": "images/realistic-4.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 4"}, {"src": "images/realistic-5.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 5"}, {"src": "images/realistic-6.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 6"}, {"src": "images/realistic-7.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 7"}, {"src": "images/realistic-8.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 8"}, {"src": "images/theme-1.jpg", "cat": "theme", "label": "우주 · 바다 · 겨울", "title": "우주 · 바다 · 겨울 1"}, {"src": "images/theme-2.jpg", "cat": "theme", "label": "우주 · 바다 · 겨울", "title": "우주 · 바다 · 겨울 2"}, {"src": "images/theme-3.jpg", "cat": "theme", "label": "우주 · 바다 · 겨울", "title": "우주 · 바다 · 겨울 3"}, {"src": "images/theme-4.jpg", "cat": "theme", "label": "우주 · 바다 · 겨울", "title": "우주 · 바다 · 겨울 4"}, {"src": "images/people-1.jpg", "cat": "people", "label": "남자 · 여자 캐릭터", "title": "남자 · 여자 캐릭터 1"}, {"src": "images/people-2.jpg", "cat": "people", "label": "남자 · 여자 캐릭터", "title": "남자 · 여자 캐릭터 2"}, {"src": "images/people-3.jpg", "cat": "people", "label": "남자 · 여자 캐릭터", "title": "남자 · 여자 캐릭터 3"}, {"src": "images/people-4.jpg", "cat": "people", "label": "남자 · 여자 캐릭터", "title": "남자 · 여자 캐릭터 4"}, {"src": "images/winter-1.jpg", "cat": "winter", "label": "겨울 일요일", "title": "겨울 일요일 1"}, {"src": "images/winter-2.jpg", "cat": "winter", "label": "겨울 일요일", "title": "겨울 일요일 2"}, {"src": "images/profile-1.jpg", "cat": "profile", "label": "프로필 후보", "title": "프로필 후보 1"}, {"src": "images/profile-2.jpg", "cat": "profile", "label": "프로필 후보", "title": "프로필 후보 2"}, {"src": "images/profile-3.jpg", "cat": "profile", "label": "프로필 후보", "title": "프로필 후보 3"}, {"src": "images/profile-4.jpg", "cat": "profile", "label": "프로필 후보", "title": "프로필 후보 4"}];
-const cats=[['all','전체'],['cute','귀여운 방'],['realistic','실사 방'],['theme','우주 · 바다 · 겨울'],['people','남자 · 여자'],['winter','겨울 일요일'],['profile','프로필 후보']];
-const grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),viewer=document.querySelector('#viewer');
-function render(cat){grid.innerHTML=items.filter(x=>cat==='all'||x.cat===cat).map(x=>`<figure><img loading="lazy" src="${x.src}" alt="${x.title}"><figcaption>${x.title}<span>${x.label}</span></figcaption></figure>`).join('');
-grid.querySelectorAll('img').forEach(img=>img.onclick=()=>{viewer.querySelector('img').src=img.src;viewer.showModal()});}
-cats.forEach(([key,label],i)=>{const b=document.createElement('button');b.textContent=label;if(!i)b.className='active';b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(key)};nav.append(b)});
-viewer.onclick=()=>viewer.close();render('all');
+const cats=[['all','전체'],['cute','귀여운 방'],['realistic','실사 방'],['theme','우주 · 바다 · 겨울'],['people','남자 · 여자 캐릭터'],['winter','겨울 일요일'],['profile','프로필 후보']];
+const gallery=document.querySelector('#gallery'),nav=document.querySelector('#filters'),viewer=document.querySelector('#viewer');
+let currentList=[],currentIndex=0;
+function openViewer(list,index){currentList=list;currentIndex=index;showViewer();if(!viewer.open)viewer.showModal();}
+function showViewer(){const item=currentList[currentIndex];viewer.querySelector('img').src=item.src;viewer.querySelector('img').alt=item.title;document.querySelector('#viewerTitle').textContent=`${item.title} (${currentIndex+1}/${currentList.length})`;document.querySelector('#original').href=item.src;}
+function move(step){currentIndex=(currentIndex+step+currentList.length)%currentList.length;showViewer();}
+function card(item,list,index){return `<figure><img loading="lazy" src="${item.src}" alt="${item.title}" data-cat="${item.cat}" data-index="${index}"><figcaption>${item.title}<span>${item.label} · 눌러서 크게 보기</span></figcaption></figure>`;}
+function render(cat){
+ const shownCats=cats.slice(1).filter(([key])=>cat==='all'||key===cat);
+ gallery.innerHTML=shownCats.map(([key,label])=>{const list=items.filter(x=>x.cat===key);return `<section class="category" id="cat-${key}"><div class="category-head"><h2>${label}</h2><span>${list.length}장</span></div><div class="grid">${list.map((item,index)=>card(item,list,index)).join('')}</div></section>`;}).join('');
+ gallery.querySelectorAll('img').forEach(img=>img.onclick=()=>{const list=items.filter(x=>x.cat===img.dataset.cat);openViewer(list,Number(img.dataset.index));});
+}
+cats.forEach(([key,label],i)=>{const b=document.createElement('button');b.textContent=label;if(!i)b.className='active';b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(key);window.scrollTo({top:document.querySelector('header').offsetHeight,behavior:'smooth'});};nav.append(b);});
+document.querySelector('#prev').onclick=()=>move(-1);
+document.querySelector('#next').onclick=()=>move(1);
+document.querySelector('#close').onclick=()=>viewer.close();
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
+document.addEventListener('keydown',e=>{if(!viewer.open)return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
+render('all');
 </script></body></html>
