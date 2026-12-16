@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뮤즈 방 갤러리</title><meta name="description" content="포근한 인형 뮤즈의 방 이야기. 우주 · 바다 · 겨울 테마 이미지 갤러리.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff8f1;color:#3d2c29}
+header{padding:56px 20px 28px;text-align:center;background:linear-gradient(180deg,#ffe9d6,#fff8f1)}
+header img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 12px 35px #0002}
+h1{margin:18px 0 8px;font-size:clamp(32px,6vw,54px)}header p{margin:6px 0;color:#7a625b;font-size:18px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:18px;position:sticky;top:0;background:#fff8f1ee;backdrop-filter:blur(10px);z-index:2}
+button{border:1px solid #e8cdbd;background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;font-size:15px}
+button.active{background:#5b4038;color:#fff;border-color:#5b4038}
+main{max-width:1180px;margin:auto;padding:10px 18px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+figure{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 28px #6b46351a}figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in}
+figcaption{padding:13px 15px;font-weight:650}figcaption span{display:block;color:#92776d;font-size:13px;font-weight:400;margin-top:3px}
+footer{text-align:center;padding:28px;color:#92776d}dialog{border:0;padding:0;background:transparent;max-width:94vw}dialog img{max-width:94vw;max-height:92vh;border-radius:18px}dialog::backdrop{background:#000c}
+</style></head><body>
+<header><img src="images/hero.jpg" alt="뮤즈 인형을 안은 프로필 이미지"><h1>뮤즈 방 갤러리</h1><p>포근한 인형 뮤즈의 방 이야기 🧸</p><p>우주 · 바다 · 겨울 테마 이미지</p></header>
+<nav id="filters"></nav><main><section class="grid" id="grid"></section></main>
+<footer>새로운 뮤즈 이미지가 생길 때마다 업데이트됩니다.</footer>
+<dialog id="viewer"><img alt="확대 이미지"></dialog>
+<script>
+const items=[{"src": "images/cute-1.jpg", "cat": "cute", "label": "귀여운 방", "title": "귀여운 방 1"}, {"src": "images/cute-2.jpg", "cat": "cute", "label": "귀여운 방", "title": "귀여운 방 2"}, {"src": "images/cute-3.jpg", "cat": "cute", "label": "귀여운 방", "title": "귀여운 방 3"}, {"src": "images/cute-4.jpg", "cat": "cute", "label": "귀여운 방", "title": "귀여운 방 4"}, {"src": "images/realistic-1.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 1"}, {"src": "images/realistic-2.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 2"}, {"src": "images/realistic-3.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 3"}, {"src": "images/realistic-4.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 4"}, {"src": "images/realistic-5.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 5"}, {"src": "images/realistic-6.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 6"}, {"src": "images/realistic-7.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 7"}, {"src": "images/realistic-8.jpg", "cat": "realistic", "label": "실사 방", "title": "실사 방 8"}, {"src": "images/theme-1.jpg", "cat": "theme", "label": "우주 · 바다 · 겨울", "title": "우주 · 바다 · 겨울 1"}, {"src": "images/theme-2.jpg", "cat": "theme", "label": "우주 · 바다 · 겨울", "title": "우주 · 바다 · 겨울 2"}, {"src": "images/theme-3.jpg", "cat": "theme", "label": "우주 · 바다 · 겨울", "title": "우주 · 바다 · 겨울 3"}, {"src": "images/theme-4.jpg", "cat": "theme", "label": "우주 · 바다 · 겨울", "title": "우주 · 바다 · 겨울 4"}, {"src": "images/people-1.jpg", "cat": "people", "label": "남자 · 여자 캐릭터", "title": "남자 · 여자 캐릭터 1"}, {"src": "images/people-2.jpg", "cat": "people", "label": "남자 · 여자 캐릭터", "title": "남자 · 여자 캐릭터 2"}, {"src": "images/people-3.jpg", "cat": "people", "label": "남자 · 여자 캐릭터", "title": "남자 · 여자 캐릭터 3"}, {"src": "images/people-4.jpg", "cat": "people", "label": "남자 · 여자 캐릭터", "title": "남자 · 여자 캐릭터 4"}, {"src": "images/winter-1.jpg", "cat": "winter", "label": "겨울 일요일", "title": "겨울 일요일 1"}, {"src": "images/winter-2.jpg", "cat": "winter", "label": "겨울 일요일", "title": "겨울 일요일 2"}, {"src": "images/profile-1.jpg", "cat": "profile", "label": "프로필 후보", "title": "프로필 후보 1"}, {"src": "images/profile-2.jpg", "cat": "profile", "label": "프로필 후보", "title": "프로필 후보 2"}, {"src": "images/profile-3.jpg", "cat": "profile", "label": "프로필 후보", "title": "프로필 후보 3"}, {"src": "images/profile-4.jpg", "cat": "profile", "label": "프로필 후보", "title": "프로필 후보 4"}];
+const cats=[['all','전체'],['cute','귀여운 방'],['realistic','실사 방'],['theme','우주 · 바다 · 겨울'],['people','남자 · 여자'],['winter','겨울 일요일'],['profile','프로필 후보']];
+const grid=document.querySelector('#grid'),nav=document.querySelector('#filters'),viewer=document.querySelector('#viewer');
+function render(cat){grid.innerHTML=items.filter(x=>cat==='all'||x.cat===cat).map(x=>`<figure><img loading="lazy" src="${x.src}" alt="${x.title}"><figcaption>${x.title}<span>${x.label}</span></figcaption></figure>`).join('');
+grid.querySelectorAll('img').forEach(img=>img.onclick=()=>{viewer.querySelector('img').src=img.src;viewer.showModal()});}
+cats.forEach(([key,label],i)=>{const b=document.createElement('button');b.textContent=label;if(!i)b.className='active';b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(key)};nav.append(b)});
+viewer.onclick=()=>viewer.close();render('all');
+</script></body></html>
